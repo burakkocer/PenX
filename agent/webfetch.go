@@ -5,10 +5,10 @@ import (
 	"encoding/json"
 	"net/url"
 
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/sandbox"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/burakkocer/penx/egress"
+	"github.com/burakkocer/penx/intercept"
+	"github.com/burakkocer/penx/sandbox"
 )
 
 // withWebFetch returns tools plus the WebFetch tool of an agent session. Every
@@ -80,7 +80,7 @@ func (f governedFetch) Call(ctx context.Context, input json.RawMessage, tc *acto
 }
 
 // NewWebFetchTool builds a WebFetch tool configured for ctx (including
-// ARTEX_SANDBOX=required scope enforcement when SandboxRequired() is true).
+// PENX_SANDBOX=required scope enforcement when SandboxRequired() is true).
 func NewWebFetchTool(ctx context.Context, proxy, caCert string) actool.CoreTool {
 	tools := withWebFetch(ctx, nil, proxy, caCert)
 	return tools[len(tools)-1]

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/burakkocer/penx/sandbox"
 )
 
 func envInt(name string, def int) int {
@@ -23,12 +23,12 @@ func envInt(name string, def int) int {
 }
 
 func main() {
-	taskID := strings.TrimSpace(os.Getenv("ARTEX_TASK_ID"))
-	domains := sandbox.ParseCSV(os.Getenv("ARTEX_SCOPE_DOMAINS"))
-	cidrs := sandbox.ParseCSV(os.Getenv("ARTEX_SCOPE_CIDRS"))
-	httpPort := envInt("ARTEX_PROXY_PORT", sandbox.DefaultProxyPort)
-	socksPort := envInt("ARTEX_SOCKS_PORT", sandbox.DefaultSocksPort)
-	logPath := strings.TrimSpace(os.Getenv("ARTEX_EGRESS_LOG_PATH"))
+	taskID := strings.TrimSpace(os.Getenv("PENX_TASK_ID"))
+	domains := sandbox.ParseCSV(os.Getenv("PENX_SCOPE_DOMAINS"))
+	cidrs := sandbox.ParseCSV(os.Getenv("PENX_SCOPE_CIDRS"))
+	httpPort := envInt("PENX_PROXY_PORT", sandbox.DefaultProxyPort)
+	socksPort := envInt("PENX_SOCKS_PORT", sandbox.DefaultSocksPort)
+	logPath := strings.TrimSpace(os.Getenv("PENX_EGRESS_LOG_PATH"))
 	if logPath == "" && taskID != "" {
 		logPath = fmt.Sprintf("/app/data/tasks/%s/egress.jsonl", taskID)
 	}

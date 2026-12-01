@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/chatbridge"
-	"github.com/Autumn-27/artex/db"
+	"github.com/burakkocer/penx/chatbridge"
+	"github.com/burakkocer/penx/db"
 )
 
 // HTTP API of the inbound chat bridges. Mounted behind requireAuth like the

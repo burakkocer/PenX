@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/burakkocer/penx/db"
 )
 
 func TestMain(m *testing.M) {

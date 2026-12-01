@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/chatbridge"
-	"github.com/Autumn-27/artex/db"
+	"github.com/burakkocer/penx/chatbridge"
+	"github.com/burakkocer/penx/db"
 )
 
 // fakeBridgeTransport is an in-memory chat app. The runner tests use their

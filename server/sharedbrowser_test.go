@@ -20,8 +20,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
+	"github.com/burakkocer/penx/agent"
+	"github.com/burakkocer/penx/db"
 	"github.com/gorilla/websocket"
 )
 
@@ -178,7 +178,7 @@ func TestSharedBrowserArgsHardening(t *testing.T) {
 	}
 	tmpl := &x509.Certificate{
 		SerialNumber:          big.NewInt(1),
-		Subject:               pkix.Name{CommonName: "ARTEX Test Capture CA"},
+		Subject:               pkix.Name{CommonName: "PenX Test Capture CA"},
 		NotBefore:             time.Now().Add(-time.Hour),
 		NotAfter:              time.Now().Add(time.Hour),
 		IsCA:                  true,

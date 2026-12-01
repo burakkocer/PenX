@@ -14,10 +14,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/burakkocer/penx/agent"
+	"github.com/burakkocer/penx/db"
+	"github.com/burakkocer/penx/intercept"
 )
 
 const askOperatorMaxImage = 10 << 20

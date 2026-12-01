@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/burakkocer/penx/db"
 )
 
 // The cost ledger: profile prices (EUR per 1M tokens) turn token buckets into

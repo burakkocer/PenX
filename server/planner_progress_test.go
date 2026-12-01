@@ -3,9 +3,9 @@ package server
 import (
 	"context"
 	"encoding/json"
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
 	"github.com/Autumn-27/norma/llm"
+	"github.com/burakkocer/penx/agent"
+	"github.com/burakkocer/penx/db"
 	"iter"
 	"sync/atomic"
 	"testing"

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/burakkocer/penx/db"
 )
 
 func TestCORSVerificationRejectsInvalidBoundProof(t *testing.T) {
