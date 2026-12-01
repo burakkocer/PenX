@@ -69,11 +69,11 @@ var version = "dev"
 var revision = ""
 
 const banner = `
-    _    ____ _____ _______  __
-   / \  |  _ \_   _| ____\ \/ /
-  / _ \ | |_) || | |  _|  \  /
- / ___ \|  _ < | | | |___ /  \
-/_/   \_\_| \_\|_| |_____/_/\_\
+ ____            __  __
+|  _ \ ___ _ __ \ \/ /
+| |_) / _ \ '_ \ \  /
+|  __/  __/ | | |/  \
+|_|   \___|_| |_/_/\_\
 `
 
 // printBanner writes the startup banner + version/runtime info to stdout.
