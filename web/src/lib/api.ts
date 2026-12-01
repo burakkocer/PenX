@@ -4,6 +4,7 @@
 // are passed through and formatted at the call site.
 
 import { t } from "@/i18n";
+import { translateServerError } from "@/i18n/server-messages";
 import type { ChatMention } from "@/lib/chat-mentions";
 import { MOCK } from "@/lib/mock/enabled";
 import { mockHandle } from "@/lib/mock/handler";
@@ -172,7 +173,7 @@ export async function http<T>(path: string, init?: RequestInit): Promise<T> {
     try {
       const payload = (await r.json()) as { error?: unknown };
       if (typeof payload.error === "string" && payload.error.trim()) {
-        message = payload.error.trim();
+        message = translateServerError(payload.error.trim());
       }
     } catch {
       // Keep the status-based fallback for empty or non-JSON error responses.
@@ -755,7 +756,7 @@ export const api = {
     );
     if (!response.ok) {
       const error = await response.json().catch(() => ({ error: t("Download failed") }));
-      throw new Error(error.error ?? t("Download failed"));
+      throw new Error(error.error ? translateServerError(String(error.error)) : t("Download failed"));
     }
     const blob = await response.blob();
     const url = URL.createObjectURL(blob);
@@ -1008,7 +1009,7 @@ export const api = {
       let msg = String(r.status);
       try {
         const payload = (await r.json()) as { error?: unknown };
-        if (typeof payload.error === "string" && payload.error.trim()) msg = payload.error.trim();
+        if (typeof payload.error === "string" && payload.error.trim()) msg = translateServerError(payload.error.trim());
       } catch {
         // Keep status fallback.
       }
@@ -1439,7 +1440,11 @@ export const api = {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
     const body = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(body?.error || t("Upload failed ({status})", { status: r.status }));
+    if (!r.ok)
+      throw new ApiError(
+        body?.error ? translateServerError(String(body.error)) : t("Upload failed ({status})", { status: r.status }),
+        r.status,
+      );
     return body;
   },
   deleteSkill: (name: string) => del<{ deleted: string }>(`/skills/${name}`),

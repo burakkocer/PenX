@@ -37,7 +37,7 @@ import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { t } from "@/i18n";
-import { api } from "@/lib/api";
+import { ApiError, api } from "@/lib/api";
 import { formatShortDateTime } from "@/lib/format";
 import type { Agent, MCPServer, MissingSkill, SkillCall, SkillItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -385,7 +385,7 @@ export default function SkillsPage() {
     } catch (e) {
       const msg = (e as Error).message;
       // offer overwrite when the skill already exists
-      if (!overwrite && msg.includes("already exists")) {
+      if (!overwrite && (e instanceof ApiError && e.status === 409)) {
         if (window.confirm(`${msg}\n\n${t("Overwrite the skill with the same name?")}`)) {
           await uploadZip(file, true);
           return;
