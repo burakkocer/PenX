@@ -6,7 +6,7 @@
 // values use numbered placeholders ({1}, {2}, ...). Unknown or dynamic messages
 // (for example wrapped inner errors) are shown unchanged: English is the safe fallback.
 import { locale } from "./index";
-import trServer from "./locales/tr.server.json";
+import trServer from "./server-locales/tr.json";
 
 type Entry = { re: RegExp; value: string };
 
