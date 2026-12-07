@@ -166,7 +166,7 @@ func TestRecordFactStrictFields(t *testing.T) {
 func TestRecordFactSchemaMatchesStrings(t *testing.T) {
 	props := factItemSchema()["properties"].(map[string]any)
 	summary := regexp.MustCompile(props["summary"].(map[string]any)["pattern"].(string))
-	for _, value := range []string{"", " ", "\t\r\n", "\u00a0\u0085", "\u2003\u3000", "conclusion", "  observed  ", "line one\nline two", " \n trailing\n ", "a\u2028b", "漏洞已确认"} {
+	for _, value := range []string{"", " ", "\t\r\n", "\u00a0\u0085", "\u2003\u3000", "conclusion", "  observed  ", "line one\nline two", " \n trailing\n ", "a\u2028b", "겨겯겶경계"} {
 		if got, want := summary.MatchString(value), strings.TrimSpace(value) != ""; got != want {
 			t.Errorf("summary %q: schema=%v runtime=%v", value, got, want)
 		}

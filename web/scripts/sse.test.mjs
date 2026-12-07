@@ -24,7 +24,7 @@ test("SSE parses chunked CRLF, named events, multiline data and cursors", () => 
   for (const chunk of [
     ":heartbeat\r",
     "\nevent: snapshot\r\nid: 7\r\ndata: first\r",
-    "\ndata: 中文\r\n\r",
+    "\ndata: 걔걛\r\n\r",
     "\nid: bad\0id\ndata: second\n\n",
     "id:\n\nretry: 250\nretry: nope\n\n",
     "data: incomplete",
@@ -33,7 +33,7 @@ test("SSE parses chunked CRLF, named events, multiline data and cursors", () => 
   assert.deepEqual(
     events.map((e) => [e.type, e.data, e.lastEventId]),
     [
-      ["snapshot", "first\n中文", "7"],
+      ["snapshot", "first\n걔걛", "7"],
       ["message", "second", "7"],
     ],
   );
@@ -158,7 +158,7 @@ test("same-origin cookie authentication remains usable without a bearer token", 
 });
 
 test("streaming decoder handles a split UTF-8 character and ignores a BOM", async (t) => {
-  const bytes = new TextEncoder().encode("\ufeffevent: snapshot\ndata: 中文\n\n");
+  const bytes = new TextEncoder().encode("\ufeffevent: snapshot\ndata: 걔걛\n\n");
   t.mock.method(
     globalThis,
     "fetch",
@@ -184,7 +184,7 @@ test("streaming decoder handles a split UTF-8 character and ignores a BOM", asyn
     stream.close();
   });
   await setImmediate();
-  assert.deepEqual(events, ["中文"]);
+  assert.deepEqual(events, ["걔걛"]);
 });
 
 test("persistent errors wait before reconnecting and close cancels the retry", async (t) => {

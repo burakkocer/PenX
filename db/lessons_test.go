@@ -49,7 +49,7 @@ func TestRenderLessonsDataNotInstructions(t *testing.T) {
 
 func TestLessonTextDoesNotSplitUTF8(t *testing.T) {
 	// 60 CJK runes, 180 bytes. The old cut was s[:limit] in bytes.
-	in := strings.Repeat("验", 60)
+	in := strings.Repeat("공", 60)
 	got := lessonText(in, 20)
 	if !utf8.ValidString(got) {
 		t.Fatalf("truncated lesson text is not valid UTF-8: %q", got)

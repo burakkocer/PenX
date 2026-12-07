@@ -41,7 +41,7 @@ func TestValidateBrowserOrigin(t *testing.T) {
 		{name: "empty port", origin: "https://evil.com:"},
 		{name: "invalid IPv6 serialization", origin: "https://[2001:0DB8::1]"},
 		{name: "domain underscore", origin: "https://evil_site.com"},
-		{name: "unicode host", origin: "https://例え.テスト"},
+		{name: "unicode host", origin: "https://과뀀.뀅뀊뀏"},
 		{name: "javascript", origin: "javascript:alert(1)"},
 		{name: "empty", origin: ""},
 	}
