@@ -319,3 +319,16 @@ func TestValidatePassword(t *testing.T) {
 		})
 	}
 }
+
+func TestValidateUsername(t *testing.T) {
+	for _, ok := range []string{"PenX", "burak", "a.b-c_d", "user123", strings.Repeat("a", maxUsernameLen)} {
+		if msg := validateUsername(ok); msg != "" {
+			t.Errorf("validateUsername(%q) = %q, want accepted", ok, msg)
+		}
+	}
+	for _, bad := range []string{"", "ab", "-lead", ".lead", "has space", "trçe", "a@b.com", strings.Repeat("a", maxUsernameLen+1)} {
+		if msg := validateUsername(bad); msg == "" {
+			t.Errorf("validateUsername(%q) accepted, want rejected", bad)
+		}
+	}
+}

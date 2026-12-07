@@ -15,6 +15,7 @@ import { AuthShell } from "../auth-shell";
 
 export default function SetupPage() {
   const router = useRouter();
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [setupToken, setSetupToken] = useState("");
@@ -40,6 +41,10 @@ export default function SetupPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{2,31}$/.test(username.trim())) {
+      setError(t("Username must be 3-32 characters: letters, digits, '.', '_' or '-', starting with a letter or digit"));
+      return;
+    }
     if (password !== confirm) {
       setError(t("The two passwords do not match"));
       return;
@@ -51,7 +56,7 @@ export default function SetupPage() {
     setLoading(true);
     setError("");
     try {
-      const { token } = await api.initPassword(password, setupToken.trim());
+      const { token } = await api.initPassword(username.trim(), password, setupToken.trim());
       auth.setToken(token);
       router.replace("/function/tasks");
     } catch (err) {
@@ -101,6 +106,16 @@ export default function SetupPage() {
                 />
               </div>
               <div className="space-y-1.5">
+                <Label htmlFor="new-username">{t("Username")}</Label>
+                <Input
+                  id="new-username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder={t("Choose a sign-in name")}
+                  autoComplete="username"
+                />
+              </div>
+              <div className="space-y-1.5">
                 <Label htmlFor="password">{t("New password")}</Label>
                 <Input
                   id="password"
@@ -126,7 +141,7 @@ export default function SetupPage() {
               <Button
                 type="submit"
                 className="w-full"
-                disabled={loading || !setupToken.trim() || !password || !confirm}
+                disabled={loading || !setupToken.trim() || !username.trim() || !password || !confirm}
               >
                 {loading ? t("Saving...") : t("Set password and sign in")}
               </Button>

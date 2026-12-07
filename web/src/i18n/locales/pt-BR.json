@@ -2793,5 +2793,8 @@
   "Start browser": "Start browser",
   "Click and type in the view. Agent browser tools are paused until you press Hand back.": "Click and type in the view. Agent browser tools are paused until you press Hand back.",
   "Clicking or typing in the view takes control from the agent.": "Clicking or typing in the view takes control from the agent.",
-  "Autonomous Penetration Testing Console": "Console de teste de intrusão autônomo"
+  "Autonomous Penetration Testing Console": "Console de teste de intrusão autônomo",
+  "Choose a sign-in name": "Escolha um nome de usuário",
+  "Enter your username": "Digite seu nome de usuário",
+  "Username must be 3-32 characters: letters, digits, '.', '_' or '-', starting with a letter or digit": "O nome de usuário deve ter 3-32 caracteres: letras, dígitos, '.', '_' ou '-', começando com letra ou dígito"
 }

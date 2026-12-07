@@ -28,6 +28,7 @@ const (
 	jwtKeyFilename    = "jwt.key"
 	authPassKey       = "auth.password_hash"
 	authPwdVersionKey = "auth.password_version"
+	authUsernameKey   = "auth.username"
 	jwtTTL            = 7 * 24 * time.Hour
 	keyChars          = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
@@ -54,6 +55,34 @@ const (
 	pwdReady
 	pwdUnreadable
 )
+
+// defaultAuthUsername is the sign-in name of an instance that was set up before the
+// username became configurable (nothing stored under authUsernameKey).
+const defaultAuthUsername = "PenX"
+
+const (
+	minUsernameLen = 3
+	maxUsernameLen = 32
+)
+
+// validateUsername returns an empty string when name is acceptable, otherwise a reason
+// ready to show the user. Names are ASCII letters, digits, '.', '_' and '-', starting
+// with a letter or digit.
+func validateUsername(name string) string {
+	const msg = "Username must be 3-32 characters: letters, digits, '.', '_' or '-', starting with a letter or digit"
+	if len(name) < minUsernameLen || len(name) > maxUsernameLen {
+		return msg
+	}
+	for i := 0; i < len(name); i++ {
+		c := name[i]
+		alnum := c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9'
+		if alnum || (i > 0 && (c == '.' || c == '_' || c == '-')) {
+			continue
+		}
+		return msg
+	}
+	return ""
+}
 
 // validatePassword returns an empty string when passing, otherwise a reason ready to show the user.
 func validatePassword(pw string) string {
@@ -493,6 +522,7 @@ func (s *Server) authInit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
+		Username   string `json:"username"`
 		Password   string `json:"password"`
 		SetupToken string `json:"setup_token"`
 	}
@@ -509,9 +539,24 @@ func (s *Server) authInit(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 400, msg)
 		return
 	}
+	username := strings.TrimSpace(req.Username)
+	if username == "" {
+		username = defaultAuthUsername
+	}
+	if msg := validateUsername(username); msg != "" {
+		writeErr(w, 400, msg)
+		return
+	}
 	hash, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
 	if err != nil {
 		writeErr(w, 500, "Password encryption failed")
+		return
+	}
+	// The sign-in name is written before the password: a failure here leaves the instance
+	// uninitialized, so setup can simply be retried. Only a caller holding the setup token
+	// reaches this point, and the token is cleared once the password is stored.
+	if err := pg.SetSetting(authUsernameKey, username); err != nil {
+		writeErr(w, 500, "Save failed: "+err.Error())
 		return
 	}
 	// The hash and version commit in one transaction. ON CONFLICT DO NOTHING on the
@@ -651,7 +696,15 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request, getSetting func(s
 		writeErr(w, 400, "Invalid request format")
 		return
 	}
-	if req.Username != "PenX" {
+	username, found, err := getSetting(authUsernameKey)
+	if err != nil {
+		writeErr(w, 503, errDataSourceUnavailable)
+		return
+	}
+	if !found || username == "" {
+		username = defaultAuthUsername
+	}
+	if req.Username != username {
 		writeErr(w, 401, "Incorrect username or password")
 		return
 	}

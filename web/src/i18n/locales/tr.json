@@ -2793,5 +2793,8 @@
   "Start browser": "Tarayıcıyı başlat",
   "Click and type in the view. Agent browser tools are paused until you press Hand back.": "Görünümde tıklayın ve yazın. Geri ver'e basana kadar ajanın tarayıcı araçları duraklatılır.",
   "Clicking or typing in the view takes control from the agent.": "Görünümde tıklamak veya yazmak kontrolü ajandan alır.",
-  "Autonomous Penetration Testing Console": "Otonom Sızma Testi Konsolu"
+  "Autonomous Penetration Testing Console": "Otonom Sızma Testi Konsolu",
+  "Choose a sign-in name": "Bir giriş adı seçin",
+  "Enter your username": "Kullanıcı adınızı girin",
+  "Username must be 3-32 characters: letters, digits, '.', '_' or '-', starting with a letter or digit": "Kullanıcı adı 3-32 karakter olmalı: harf, rakam, '.', '_' veya '-'; harf veya rakamla başlamalı"
 }
